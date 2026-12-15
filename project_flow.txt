@@ -1,0 +1,319 @@
+AUTOMATED HUMAN BEHAVIOR RECOGNITION PROJECT WORKFLOW AND EXPLANATION
+================================
+
+PROJECT PURPOSE
+
+This project recognizes human activities from video clips using a CNN +
+LSTM deep learning model. It uses the UCF50 dataset and selects 18
+activity classes.
+
+The model processes a video as a sequence of image frames: - CNN
+extracts spatial/visual features from each frame. - LSTM learns how
+those features change over time. - A Softmax output layer predicts one
+of the 18 activity classes.
+
+PROJECT INPUT
+
+Dataset: UCF50 Selected classes (18): 1. Basketball 2. Diving 3.
+HorseRace 4. JumpRope 5. VolleyballSpiking 6. WalkingWithDog 7.
+BenchPress 8. Biking 9. GolfSwing 10. HighJump 11. Kayaking 12. PullUps
+13. PushUps 14. RopeClimbing 15. SkateBoarding 16. SoccerJuggling 17.
+Swing 18. TrampolineJumping
+
+The notebook uses this dataset directory:
+/kaggle/input/datasets/pypiahmad/realistic-action-recognition-ucf50/UCF50
+
+HIGH-LEVEL FLOW
+
+UCF50 video dataset | v Select 18 activity folders | v Count videos in
+each selected class | v Visualize one sample frame from each class | v
+Read each video using OpenCV | v Extract a sequence of 20 frames per
+video | v Resize each frame to 64 x 64 pixels | v Normalize pixel values
+by dividing by 255 | v Build input array X and class-label array y | v
+Convert labels to one-hot encoded vectors | v Split data: 80% training
+and 20% testing | v Build CNN + LSTM model | v CNN with TimeDistributed
+layers extracts frame features | v LSTM learns temporal relationships
+across the frame sequence | v Dropout and Dense + Softmax classify the
+activity | v Train for 10 epochs | v Plot training/validation accuracy
+and loss | v Predict activity for five randomly selected test videos | v
+Display true label and predicted label
+
+DETAILED WORKFLOW
+
+1. IMPORT LIBRARIES
+
+The notebook imports: - os: works with dataset folders and file paths. -
+cv2 (OpenCV): opens videos, reads frames, resizes images and converts
+colors. - NumPy: stores video frames and labels in arrays. - Matplotlib:
+displays sample frames and training graphs. - train_test_split: splits
+the dataset into training and testing sets. - TensorFlow/Keras: builds
+and trains the neural network. - TimeDistributed: applies a CNN layer
+separately to each frame in a sequence. - Conv2D: extracts spatial
+features from images. - MaxPooling2D: reduces feature-map dimensions. -
+Flatten: converts feature maps into vectors. - LSTM: learns temporal
+patterns across frames. - Dropout: regularizes the model to help reduce
+overfitting. - Dense: performs final classification. - to_categorical:
+converts integer class labels to one-hot vectors. - Adam: updates model
+weights during training.
+
+2. SELECT CLASSES AND DATASET LOCATION
+
+The notebook defines 18 class folder names in selected_classes and sets
+dataset_path to the UCF50 directory.
+
+It then counts the files in each selected class folder. This gives an
+overview of how many video files are available in each activity
+category.
+
+Only these 18 classes are used by this notebook; it does not train on
+all 50 UCF50 classes.
+
+3. EXPLORE SAMPLE FRAMES
+
+The show_simple_frame() function: - Creates a 3-row by 6-column
+display. - Opens the first video found in each selected class folder. -
+Reads its first frame using OpenCV. - Converts the frame from OpenCV’s
+BGR color order to RGB. - Resizes the display frame to 256 x 256. -
+Shows the frame with its activity class as the title.
+
+This is a visual dataset-inspection step. The 256 x 256 size is for
+display; the training pipeline later uses 64 x 64 frames.
+
+4. EXTRACT FRAMES FROM EACH VIDEO
+
+The extract_frames(video_path, num_frames=20) function converts a video
+into a fixed-length sequence.
+
+It: - Opens the video with cv2.VideoCapture(). - Reads the total frame
+count. - Calculates frame_interval = max(total_frames // num_frames,
+1). - Reads frames sequentially and keeps a frame when its index is
+divisible by frame_interval. - Resizes each selected frame to 64 x 64. -
+Divides pixel values by 255.0, scaling them approximately to the 0-to-1
+range. - Stops when it has collected 20 frames or the video cannot
+provide more frames. - Repeats the last collected frame until the
+sequence contains 20 frames. - Returns the frames as a NumPy array.
+
+Expected shape for one video: (20, 64, 64, 3)
+
+This means: 20 frames, 64 pixels high, 64 pixels wide, 3 color channels
+(RGB/BGR ordering is not explicitly converted in the training extraction
+function).
+
+Important implementation note: The function reads sequentially from the
+beginning and selects frames at intervals. It does not guarantee evenly
+distributed sampling across the full duration of every video. If a video
+yields zero readable frames, the frames[-1] repetition step will fail;
+this should be handled before relying on the pipeline for arbitrary
+videos.
+
+5. BUILD INPUT FEATURES (X) AND LABELS (y)
+
+The notebook loops through each selected class and each video in that
+class.
+
+For every video: - It builds the video file path. - Calls
+extract_frames() to obtain 20 frames. - Checks whether the returned
+array has shape (20, 64, 64, 3). - If the shape is correct, appends the
+frame sequence to X and the class index to y.
+
+X contains the video frame sequences. y contains the integer index of
+the corresponding activity class.
+
+After processing: - X is converted into a NumPy array. - y is converted
+with to_categorical() into one-hot encoded labels.
+
+Expected shapes: X: (N, 20, 64, 64, 3) y: (N, 18)
+
+N is the number of videos successfully added to the dataset.
+
+A one-hot label has 18 positions. The position corresponding to the
+activity class is 1 and all other positions are 0.
+
+6. SPLIT INTO TRAINING AND TESTING DATA
+
+train_test_split() uses: - test_size=0.2 - random_state=42
+
+This creates: - 80% training data: used to learn model weights. - 20%
+testing data: held out from the training batches and used as the
+validation_data during model.fit() and later for sample predictions.
+
+The notebook does not specify stratify, so class proportions are not
+explicitly preserved by the split.
+
+7. BUILD THE CNN + LSTM MODEL
+
+The model is a Keras Sequential model. Its input shape is: (20, 64, 64,
+3)
+
+Layer sequence:
+
+A. TimeDistributed(Conv2D(32, (3,3), activation=‘relu’)) Applies the
+same 32-filter convolutional layer independently to each of the 20
+frames. It learns visual patterns such as edges and shapes.
+
+B. TimeDistributed(MaxPooling2D(2,2)) Reduces the spatial size of each
+frame’s feature maps.
+
+C. TimeDistributed(Conv2D(64, (3,3), activation=‘relu’)) Applies 64
+convolution filters to each frame’s feature maps to learn more complex
+visual patterns.
+
+D. TimeDistributed(MaxPooling2D(2,2)) Further reduces the spatial
+dimensions.
+
+E. TimeDistributed(Flatten()) Converts each frame’s feature maps into
+one feature vector while keeping the sequence of 20 frames.
+
+F. LSTM(64) Reads the sequence of 20 feature vectors in order and learns
+temporal relationships between frames. It returns the final sequence
+representation because return_sequences is not set to True.
+
+G. Dropout(0.5) Randomly drops 50% of units during training as a
+regularization technique.
+
+H. Dense(18, activation=‘softmax’) Produces a probability distribution
+over the 18 activity classes. The class with the highest probability is
+the predicted activity.
+
+Conceptual shape progression (using default valid convolution padding
+and default pooling settings): Input: (20, 64, 64, 3) Conv2D 32: (20,
+62, 62, 32) MaxPooling: (20, 31, 31, 32) Conv2D 64: (20, 29, 29, 64)
+MaxPooling: (20, 14, 14, 64) Flatten: (20, 12544) LSTM 64: (64) Dropout:
+(64) Dense 18: (18)
+
+WHY CNN + LSTM? CNN handles spatial information: what visual patterns
+appear in each frame. LSTM handles temporal information: how those
+patterns change across frames. Combining them helps classify activities
+whose movement over time is important.
+
+WHY TIMEDISTRIBUTED? A video contains multiple frames. TimeDistributed
+applies the same CNN operation to every frame independently and
+preserves the frame sequence. The resulting sequence of feature vectors
+is then passed to the LSTM.
+
+8. COMPILE THE MODEL
+
+The notebook compiles the model with: - Loss: categorical_crossentropy -
+Optimizer: Adam(learning_rate=0.0005) - Metric: accuracy
+
+Categorical crossentropy measures the difference between the one-hot
+true labels and predicted class probabilities. Adam adjusts trainable
+weights to reduce the loss. Accuracy reports the fraction of predictions
+that match the labels.
+
+9. VISUALIZE MODEL ARCHITECTURE
+
+plot_model(model, dpi=100) draws the model’s layer structure. This helps
+a reader inspect the order of layers and the model’s input/output
+structure.
+
+10. TRAIN THE MODEL
+
+model.fit() is called with: - x_train and y_train - epochs=10 -
+batch_size=4 - validation_data=(x_test, y_test)
+
+For each batch: - The CNN extracts features from each frame. - The LSTM
+processes the sequence of frame features. - Softmax produces class
+probabilities. - The loss compares predictions with the true labels. -
+Backpropagation calculates gradients. - Adam updates the model weights.
+
+This repeats across all batches and for 10 epochs.
+
+The returned history object stores training and validation accuracy and
+loss for each epoch.
+
+Important evaluation note: The notebook uses x_test and y_test as
+validation_data during training and also uses them for prediction
+examples. Therefore, this set is functioning as a validation set in the
+notebook, not as a completely untouched final test set.
+
+11. PLOT ACCURACY AND LOSS
+
+The notebook creates two graphs.
+
+Training vs validation accuracy: - Shows how classification accuracy
+changes across epochs. - A large gap between training and validation
+accuracy can indicate overfitting.
+
+Training vs validation loss: - Shows how prediction error changes across
+epochs. - Training loss decreasing while validation loss increases can
+indicate overfitting.
+
+These plots help monitor learning. They do not replace evaluation on a
+separate, untouched test set.
+
+12. PREDICT ON FIVE RANDOM TEST VIDEOS
+
+The show_prediction() function: - Randomly selects five entries from
+x_test. - Gets each video’s true class using argmax on its one-hot
+label. - Adds a batch dimension to the video sequence. - Calls
+model.predict() to obtain 18 class probabilities. - Uses argmax to
+select the predicted class. - Selects the middle frame for display. -
+Displays the middle frame with its true and predicted labels.
+
+One video before prediction has shape: (20, 64, 64, 3)
+
+After adding a batch dimension: (1, 20, 64, 64, 3)
+
+The output has 18 probabilities. The highest-probability class is
+selected as the prediction.
+
+13. NOTEBOOK SUMMARY
+
+The notebook’s summary describes the implementation as: - CNN extracts
+spatial features from each frame. - LSTM learns the action sequence over
+time. - The project uses 18 selected UCF50 classes to keep the task
+manageable.
+
+The notebook suggests possible future improvements: - Use more
+samples. - Use data augmentation or 3D CNN. - Try all 50 UCF50 classes.
+
+KEY TERMS
+
+Video frame: A single image from a video.
+
+Spatial features: Visual information within an individual frame, such as
+shapes, edges and body positions.
+
+Temporal features: Information about how visual patterns change across
+the ordered frames.
+
+CNN: Convolutional Neural Network; extracts spatial/visual features.
+
+LSTM: Long Short-Term Memory network; learns relationships in sequential
+data.
+
+TimeDistributed: Applies a layer independently to each time step while
+preserving sequence structure.
+
+One-hot encoding: Represents a class as a vector with one active
+position and zeros elsewhere.
+
+Epoch: One complete pass through the training dataset.
+
+Batch size: Number of training samples processed before a weight update.
+
+Softmax: Converts model output scores into class probabilities.
+
+Dropout: Regularization method that randomly disables units during
+training.
+
+CURRENT NOTEBOOK SCOPE
+
+Implemented in the notebook: - Dataset path and 18 class selection. -
+Video counts per selected class. - Sample-frame visualization. - Video
+frame extraction and preprocessing. - Input and label array creation. -
+One-hot label encoding. - 80/20 train-test split. - CNN + LSTM model
+construction. - Model compilation and architecture plotting. - Model
+training for 10 epochs. - Accuracy and loss graphs. - Predictions
+displayed for five randomly selected test videos.
+
+Not implemented in the notebook: - Confusion matrix. - Precision, recall
+and F1-score report. - Saving/exporting the trained model. - A
+standalone inference script for arbitrary new videos. - A web
+application or deployment interface.
+
+The items above are not part of the current notebook implementation and
+would be separate extensions.
+
+END OF PROJECT WORKFLOW
