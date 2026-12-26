@@ -1,11 +1,54 @@
 # 🎥 Automated Human Behavior Recognition Using CNN + LSTM
 
 <p align="center">
-  <strong>Deep Learning | Computer Vision | Video Classification | CNN | LSTM | TensorFlow | OpenCV</strong>
+  <strong>Deep Learning | Computer Vision | Video Classification | CNN | LSTM</strong>
 </p>
 
 <p align="center">
   A deep learning-based video classification system that recognizes human activities by learning spatial features from video frames and temporal patterns across consecutive frames.
+</p>
+
+---
+
+## 🛠️ Tools, Technologies & Techniques
+
+### 💻 Programming Language & Development Environment
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab"/>
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white" alt="Jupyter Notebook"/>
+</p>
+
+### 🧠 Deep Learning & Computer Vision
+
+<p>
+  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?logo=tensorflow&logoColor=white" alt="TensorFlow"/>
+  <img src="https://img.shields.io/badge/Keras-Neural%20Networks-D00000?logo=keras&logoColor=white" alt="Keras"/>
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV"/>
+</p>
+
+### 📊 Data Processing & Visualization
+
+<p>
+  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?logo=numpy&logoColor=white" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/Pandas-Data%20Processing-150458?logo=pandas&logoColor=white" alt="Pandas"/>
+  <img src="https://img.shields.io/badge/Matplotlib-Data%20Visualization-11557C?logo=plotly&logoColor=white" alt="Matplotlib"/>
+  <img src="https://img.shields.io/badge/Scikit--learn-ML%20Utilities-F7931E?logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+</p>
+
+### 🔬 Algorithms & Techniques
+
+<p>
+  <img src="https://img.shields.io/badge/CNN-Spatial%20Feature%20Extraction-blueviolet" alt="CNN"/>
+  <img src="https://img.shields.io/badge/LSTM-Temporal%20Sequence%20Learning-success" alt="LSTM"/>
+  <img src="https://img.shields.io/badge/TimeDistributed-Frame--wise%20CNN-informational" alt="TimeDistributed"/>
+  <img src="https://img.shields.io/badge/Max%20Pooling-Spatial%20Downsampling-blue" alt="Max Pooling"/>
+  <img src="https://img.shields.io/badge/Dropout-Regularization-orange" alt="Dropout"/>
+  <img src="https://img.shields.io/badge/Softmax-Multi--Class%20Classification-green" alt="Softmax"/>
+  <img src="https://img.shields.io/badge/Adam-Optimization-red" alt="Adam"/>
+  <img src="https://img.shields.io/badge/One--Hot%20Encoding-Label%20Encoding-lightgrey" alt="One Hot Encoding"/>
+  <img src="https://img.shields.io/badge/Frame%20Extraction-Video%20Preprocessing-blue" alt="Frame Extraction"/>
 </p>
 
 ---
@@ -165,8 +208,6 @@ The UCF50 dataset contains videos representing different human activities. For t
 
 ### Dataset Distribution
 
-The following chart shows the number of videos used from each selected activity class.
-
 ```mermaid
 xychart-beta
     title "Video Distribution Across 18 Activity Classes"
@@ -252,8 +293,6 @@ The CNN + LSTM model was trained for 10 epochs using the Adam optimizer with a l
 
 ### Training and Validation Accuracy
 
-The model's learning progress demonstrates how its classification performance improved over the 10 training epochs.
-
 ```mermaid
 xychart-beta
     title "Training vs Validation Accuracy"
@@ -280,17 +319,20 @@ xychart-beta
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ Core Implementation Techniques
 
-| Category | Technologies |
+| Area | Techniques Used |
 |---|---|
-| Programming Language | Python |
-| Deep Learning | TensorFlow, Keras |
-| Computer Vision | OpenCV |
-| Data Processing | NumPy, Pandas |
-| Visualization | Matplotlib |
-| Dataset | UCF50 |
-| Development Environment | Kaggle Notebook / Python Notebook |
+| Video Processing | Frame extraction using OpenCV |
+| Image Preprocessing | Resizing (64 × 64), pixel normalization |
+| Spatial Learning | CNN, Conv2D, MaxPooling2D |
+| Temporal Learning | LSTM, sequential feature learning |
+| Feature Transformation | TimeDistributed, Flatten |
+| Regularization | Dropout (0.5) |
+| Classification | Dense layer, Softmax |
+| Label Processing | One-Hot Encoding |
+| Optimization | Adam optimizer |
+| Model Evaluation | Accuracy, loss, training/validation curves |
 
 ---
 
@@ -338,6 +380,7 @@ Configure the dataset path in the notebook according to your environment.
 Open `Automated_Human_Behavior_Recognition.ipynb` in Kaggle or Jupyter Notebook.
 
 Execute the notebook cells sequentially to:
+
 - Load and explore the dataset.
 - Extract and preprocess video frames.
 - Prepare training and validation data.
