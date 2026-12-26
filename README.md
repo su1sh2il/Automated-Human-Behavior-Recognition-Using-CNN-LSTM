@@ -8,6 +8,19 @@
   A deep learning project that recognizes human activities from video sequences using a hybrid CNN + LSTM architecture.
 </p>
 
+## 🛠️ Tools & Technologies
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" />
+  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow" />
+  <img src="https://img.shields.io/badge/Keras-Neural%20Networks-red?logo=keras" />
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv" />
+  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-blue?logo=numpy" />
+  <img src="https://img.shields.io/badge/Matplotlib-Visualization-yellow?logo=plotly" />
+  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/Kaggle-Development%20Environment-20BEFF?logo=kaggle" />
+</p>
+
 ---
 
 ## 📌 Project Overview
@@ -27,6 +40,107 @@ The model is trained to classify videos into **18 selected human activity catego
 - Learn temporal dependencies using an LSTM network.
 - Classify videos into 18 different human activity categories.
 - Visualize model architecture, training performance, and sample predictions.
+
+## ⚙️ End-to-End Project Workflow
+
+The following workflow illustrates the complete pipeline, from raw video input to human activity prediction.
+
+```mermaid
+flowchart TD
+    A(["🎬 UCF50 Video Dataset"]) --> B["📂 Select 18 Activity Classes"]
+    B --> C["🎞️ Video Loading & Frame Extraction"]
+    C --> D["🖼️ Resize Frames<br/>64 × 64 Pixels"]
+    D --> E["⚖️ Normalize Pixel Values<br/>0–1"]
+    E --> F["🔢 Build 20-Frame Sequences"]
+    F --> G["🏷️ One-Hot Encode Labels"]
+    G --> H["✂️ Train-Test Split"]
+
+    H --> I["🧠 CNN Feature Extraction"]
+    I --> J["⏱️ LSTM Temporal Learning"]
+    J --> K["🛡️ Dropout Regularization"]
+    K --> L["🎯 Softmax Classification"]
+
+    L --> M["🚀 Model Training<br/>Adam Optimizer"]
+    M --> N["📊 Accuracy & Loss Visualization"]
+    N --> O["🔍 Activity Prediction"]
+    O --> P(["✅ Predicted Human Activity"])
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px
+    classDef preprocessing fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef model fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px
+    classDef training fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef output fill:#fce7f3,stroke:#db2777,color:#831843,stroke-width:2px
+
+    class A,B input
+    class C,D,E,F,G,H preprocessing
+    class I,J,K,L model
+    class M,N training
+    class O,P output
+```
+
+## 🧠 Model Architecture
+
+The project uses a hybrid **CNN + LSTM architecture** to learn both spatial and temporal features from video sequences.
+
+```mermaid
+flowchart TD
+    A(["🎞️ Input Video Sequence<br/>20 × 64 × 64 × 3"])
+    A --> B["TimeDistributed Conv2D<br/>32 Filters | 3 × 3 | ReLU"]
+    B --> C["TimeDistributed MaxPooling2D<br/>2 × 2"]
+    C --> D["TimeDistributed Conv2D<br/>64 Filters | 3 × 3 | ReLU"]
+    D --> E["TimeDistributed MaxPooling2D<br/>2 × 2"]
+    E --> F["TimeDistributed Flatten"]
+    F --> G["LSTM Layer<br/>64 Units"]
+    G --> H["Dropout<br/>Rate = 0.5"]
+    H --> I["Dense Layer<br/>18 Neurons | Softmax"]
+    I --> J(["🎯 Human Activity Prediction"])
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px
+    classDef cnn fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px
+    classDef lstm fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+
+    class A input
+    class B,C,D,E,F cnn
+    class G,H lstm
+    class I,J output
+```
+
+### How the Architecture Works
+
+**1. CNN – Spatial Feature Extraction**
+
+CNN layers process each video frame independently to extract spatial features such as shapes, objects, edges, and visual patterns.
+
+**2. TimeDistributed Layer**
+
+The `TimeDistributed` wrapper applies the same CNN operations independently to every frame in the video sequence while preserving the temporal dimension.
+
+**3. LSTM – Temporal Feature Learning**
+
+The LSTM layer learns sequential relationships between extracted frame features. It helps the model understand how visual information changes over time.
+
+**4. Dropout**
+
+A dropout layer with a rate of 0.5 is used to reduce overfitting during training.
+
+**5. Dense + Softmax**
+
+The final dense layer contains 18 neurons with a Softmax activation function to predict the probability of each activity class.
+
+### Architecture Summary
+
+| Layer | Configuration | Purpose |
+|---|---|---|
+| Input | 20 × 64 × 64 × 3 | Video frame sequence |
+| TimeDistributed Conv2D | 32 filters, 3 × 3, ReLU | Spatial feature extraction |
+| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
+| TimeDistributed Conv2D | 64 filters, 3 × 3, ReLU | Deeper feature extraction |
+| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
+| TimeDistributed Flatten | Flatten | Convert features into vectors |
+| LSTM | 64 units | Temporal sequence learning |
+| Dropout | 0.5 | Regularization |
+| Dense | 18 neurons, Softmax | Activity classification |
 
 ## 🗂️ Dataset
 
@@ -76,89 +190,6 @@ UCF50/
 ```
 
 The dataset is organized into class-specific folders, where each folder contains videos belonging to that activity.
-
-## ⚙️ Project Workflow
-
-```text
-              Input Video Dataset
-                      |
-                      v
-              Select 18 Classes
-                      |
-                      v
-             Video Frame Extraction
-                      |
-                      v
-           Resize Frames to 64 × 64
-                      |
-                      v
-              Normalize Pixel Values
-                      |
-                      v
-          Create Video Sequence Dataset
-                      |
-                      v
-              Train-Test Split
-                      |
-                      v
-              CNN Feature Extraction
-                      |
-                      v
-            LSTM Temporal Learning
-                      |
-                      v
-              Dropout Regularization
-                      |
-                      v
-              Softmax Classification
-                      |
-                      v
-              Model Training
-                      |
-                      v
-          Performance Visualization
-                      |
-                      v
-             Activity Prediction
-```
-
-## 🧠 Model Architecture
-
-The project uses a hybrid **CNN + LSTM architecture**.
-
-### 1. CNN – Spatial Feature Extraction
-
-CNN layers process each video frame independently to extract spatial features such as shapes, objects, edges, and visual patterns.
-
-### 2. TimeDistributed Layer
-
-The `TimeDistributed` wrapper applies the same CNN operations independently to every frame in the video sequence while preserving the temporal dimension.
-
-### 3. LSTM – Temporal Feature Learning
-
-The LSTM layer learns sequential relationships between extracted frame features. It helps the model understand how visual information changes over time.
-
-### 4. Dropout
-
-A dropout layer with a rate of 0.5 is used to reduce overfitting during training.
-
-### 5. Dense + Softmax
-
-The final dense layer contains 18 neurons with a Softmax activation function to predict the probability of each activity class.
-
-### Architecture Summary
-
-| Layer | Configuration | Purpose |
-|---|---|---|
-| Input | 20 × 64 × 64 × 3 | Video frame sequence |
-| TimeDistributed Conv2D | 32 filters, 3 × 3, ReLU | Spatial feature extraction |
-| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
-| TimeDistributed Conv2D | 64 filters, 3 × 3, ReLU | Deeper feature extraction |
-| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
-| TimeDistributed Flatten | Flatten | Convert features into vectors |
-| LSTM | 64 units | Temporal sequence learning |
-| Dropout | 0.5 | Regularization |
-| Dense | 18 neurons, Softmax | Activity classification |
 
 ## 🔄 Data Preprocessing
 
@@ -231,20 +262,9 @@ For each selected video, the project displays:
 
 This provides a visual comparison between actual and predicted human activities.
 
-> Note: The model achieved **82.44% validation accuracy** after 10 epochs. Precision, recall, F1-score, and confusion matrix are not currently calculated in the notebook.
+> **Validation Accuracy:** 82.44% after 10 epochs.
 
-## 🛠️ Tools & Technologies
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" />
-  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow" />
-  <img src="https://img.shields.io/badge/Keras-Neural%20Networks-red?logo=keras" />
-  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv" />
-  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-blue?logo=numpy" />
-  <img src="https://img.shields.io/badge/Matplotlib-Visualization-yellow?logo=plotly" />
-  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn" />
-  <img src="https://img.shields.io/badge/Kaggle-Development%20Environment-20BEFF?logo=kaggle" />
-</p>
+> Note: Precision, recall, F1-score, and confusion matrix are not currently calculated in the notebook. The test split is used as validation data during training.
 
 ## 📁 Project Structure
 
