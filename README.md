@@ -386,7 +386,7 @@ M.Tech — Operations Research & Data Analytics
 Indian Institute of Technology, Kharagpur
 
 - **GitHub:** [su1sh2il](https://github.com/su1sh2il)
-- **LinkedIn:** [Add LinkedIn Profile URL](#)
+- **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/sushil-kumar-66765b421/)
 
 ---
 
