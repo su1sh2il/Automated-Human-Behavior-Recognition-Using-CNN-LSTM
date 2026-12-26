@@ -5,357 +5,258 @@
 </p>
 
 <p align="center">
-  A deep learning-based video classification system that recognizes human activities by learning spatial features from video frames and temporal patterns across consecutive frames.
-</p>
-
----
-
-## 🛠️ Tools, Technologies & Techniques
-
-### 💻 Programming Language & Development Environment
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab"/>
-  <img src="https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white" alt="Jupyter Notebook"/>
-</p>
-
-### 🧠 Deep Learning & Computer Vision
-
-<p>
-  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?logo=tensorflow&logoColor=white" alt="TensorFlow"/>
-  <img src="https://img.shields.io/badge/Keras-Neural%20Networks-D00000?logo=keras&logoColor=white" alt="Keras"/>
-  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV"/>
-</p>
-
-### 📊 Data Processing & Visualization
-
-<p>
-  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?logo=numpy&logoColor=white" alt="NumPy"/>
-  <img src="https://img.shields.io/badge/Pandas-Data%20Processing-150458?logo=pandas&logoColor=white" alt="Pandas"/>
-  <img src="https://img.shields.io/badge/Matplotlib-Data%20Visualization-11557C?logo=plotly&logoColor=white" alt="Matplotlib"/>
-  <img src="https://img.shields.io/badge/Scikit--learn-ML%20Utilities-F7931E?logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
-</p>
-
-### 🔬 Algorithms & Techniques
-
-<p>
-  <img src="https://img.shields.io/badge/CNN-Spatial%20Feature%20Extraction-blueviolet" alt="CNN"/>
-  <img src="https://img.shields.io/badge/LSTM-Temporal%20Sequence%20Learning-success" alt="LSTM"/>
-  <img src="https://img.shields.io/badge/TimeDistributed-Frame--wise%20CNN-informational" alt="TimeDistributed"/>
-  <img src="https://img.shields.io/badge/Max%20Pooling-Spatial%20Downsampling-blue" alt="Max Pooling"/>
-  <img src="https://img.shields.io/badge/Dropout-Regularization-orange" alt="Dropout"/>
-  <img src="https://img.shields.io/badge/Softmax-Multi--Class%20Classification-green" alt="Softmax"/>
-  <img src="https://img.shields.io/badge/Adam-Optimization-red" alt="Adam"/>
-  <img src="https://img.shields.io/badge/One--Hot%20Encoding-Label%20Encoding-lightgrey" alt="One Hot Encoding"/>
-  <img src="https://img.shields.io/badge/Frame%20Extraction-Video%20Preprocessing-blue" alt="Frame Extraction"/>
+  A deep learning project that recognizes human activities from video sequences using a hybrid CNN + LSTM architecture.
 </p>
 
 ---
 
 ## 📌 Project Overview
 
-Human activity recognition is an important computer vision task with applications in video surveillance, sports analytics, healthcare monitoring, smart environments, and human-computer interaction.
+Human Activity Recognition (HAR) is an important application of computer vision that enables machines to understand and classify human activities from visual data.
 
-This project implements an **Automated Human Behavior Recognition System using a CNN + LSTM architecture** to classify human activities from video sequences.
+This project implements an **Automated Human Behavior Recognition System** using a combination of **Convolutional Neural Networks (CNN)** and **Long Short-Term Memory (LSTM)** networks.
 
-The system uses **Convolutional Neural Networks (CNNs)** to extract spatial features from individual video frames and **Long Short-Term Memory (LSTM)** networks to learn temporal relationships between consecutive frames.
+The CNN extracts spatial features from individual video frames, while the LSTM learns temporal patterns and relationships across the sequence of frames. By combining both architectures, the model learns to recognize different human activities from video input.
 
-The model was trained on a selected subset of **18 activity classes from the UCF50 dataset**, using OpenCV for video preprocessing and TensorFlow/Keras for deep learning.
+The model is trained to classify videos into **18 selected human activity categories** from the UCF50 dataset.
 
-### 🎯 Key Highlights
+## 🎯 Project Objectives
 
-- Implemented a CNN + LSTM deep learning architecture for video-based human activity recognition.
-- Selected and processed **18 activity classes** from the UCF50 dataset.
-- Extracted **20 frames per video**, resized to 64 × 64 pixels.
-- Processed **2,419 video samples** for model development.
-- Used `TimeDistributed` CNN layers for frame-level spatial feature extraction.
-- Applied LSTM to capture temporal dependencies across video frames.
-- Achieved **95.30% training accuracy** and **82.44% validation accuracy** after 10 epochs.
+- Build a deep learning model for human activity recognition from video sequences.
+- Extract spatial features from video frames using CNN layers.
+- Learn temporal dependencies using an LSTM network.
+- Classify videos into 18 different human activity categories.
+- Visualize model architecture, training performance, and sample predictions.
 
----
+## 🗂️ Dataset
+
+**Dataset:** UCF50 Human Action Recognition Dataset
+
+The project uses 18 selected classes from the UCF50 dataset.
+
+| No. | Activity Class | No. | Activity Class |
+|---:|---|---:|---|
+| 1 | Basketball | 10 | HighJump |
+| 2 | Diving | 11 | Kayaking |
+| 3 | HorseRace | 12 | PullUps |
+| 4 | JumpRope | 13 | PushUps |
+| 5 | VolleyballSpiking | 14 | RopeClimbing |
+| 6 | WalkingWithDog | 15 | SkateBoarding |
+| 7 | BenchPress | 16 | SoccerJuggling |
+| 8 | Biking | 17 | Swing |
+| 9 | GolfSwing | 18 | TrampolineJumping |
+
+**Dataset Structure:**
+
+```text
+UCF50/
+│
+├── Basketball/
+│   ├── video_1.avi
+│   ├── video_2.avi
+│   └── ...
+│
+├── Diving/
+├── HorseRace/
+├── JumpRope/
+├── VolleyballSpiking/
+├── WalkingWithDog/
+├── BenchPress/
+├── Biking/
+├── GolfSwing/
+├── HighJump/
+├── Kayaking/
+├── PullUps/
+├── PushUps/
+├── RopeClimbing/
+├── SkateBoarding/
+├── SoccerJuggling/
+├── Swing/
+└── TrampolineJumping/
+```
+
+The dataset is organized into class-specific folders, where each folder contains videos belonging to that activity.
+
+## ⚙️ Project Workflow
+
+```text
+              Input Video Dataset
+                      |
+                      v
+              Select 18 Classes
+                      |
+                      v
+             Video Frame Extraction
+                      |
+                      v
+           Resize Frames to 64 × 64
+                      |
+                      v
+              Normalize Pixel Values
+                      |
+                      v
+          Create Video Sequence Dataset
+                      |
+                      v
+              Train-Test Split
+                      |
+                      v
+              CNN Feature Extraction
+                      |
+                      v
+            LSTM Temporal Learning
+                      |
+                      v
+              Dropout Regularization
+                      |
+                      v
+              Softmax Classification
+                      |
+                      v
+              Model Training
+                      |
+                      v
+          Performance Visualization
+                      |
+                      v
+             Activity Prediction
+```
 
 ## 🧠 Model Architecture
 
-The proposed architecture combines spatial feature extraction and temporal sequence learning.
+The project uses a hybrid **CNN + LSTM architecture**.
 
-| Component | Configuration |
-|---|---|
-| Input | 20 frames per video |
-| Frame resolution | 64 × 64 × 3 |
-| CNN | Conv2D (32 filters), Conv2D (64 filters) |
-| Pooling | MaxPooling2D |
-| Feature extraction | TimeDistributed Flatten |
-| Temporal learning | LSTM (64 units) |
-| Regularization | Dropout (0.5) |
-| Classification | Dense (18 neurons, Softmax) |
-| Optimizer | Adam |
-| Learning rate | 0.0005 |
-| Loss function | Categorical Crossentropy |
-| Epochs | 10 |
-| Batch size | 4 |
+### 1. CNN – Spatial Feature Extraction
 
-### 🏗️ CNN + LSTM Architecture Diagram
+CNN layers process each video frame independently to extract spatial features such as shapes, objects, edges, and visual patterns.
 
-```mermaid
-flowchart TD
-    A["Input Video"] --> B["Extract 20 Frames"]
-    B --> C["Resize Frames to 64 × 64 × 3"]
-    C --> D["Normalize Pixel Values"]
-    D --> E["Input Sequence<br/>(20, 64, 64, 3)"]
+### 2. TimeDistributed Layer
 
-    E --> F["TimeDistributed Conv2D<br/>32 Filters · 3×3 · ReLU"]
-    F --> G["TimeDistributed MaxPooling2D"]
-    G --> H["TimeDistributed Conv2D<br/>64 Filters · 3×3 · ReLU"]
-    H --> I["TimeDistributed MaxPooling2D"]
-    I --> J["TimeDistributed Flatten"]
-    J --> K["LSTM<br/>64 Units"]
-    K --> L["Dropout<br/>0.5"]
-    L --> M["Dense Layer<br/>18 Neurons · Softmax"]
-    M --> N["Predicted Human Activity"]
+The `TimeDistributed` wrapper applies the same CNN operations independently to every frame in the video sequence while preserving the temporal dimension.
 
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style E fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style K fill:#fef3c7,stroke:#d97706,color:#78350f
-    style M fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style N fill:#dcfce7,stroke:#16a34a,color:#14532d
-```
+### 3. LSTM – Temporal Feature Learning
 
-### 🔍 Understanding the Architecture
+The LSTM layer learns sequential relationships between extracted frame features. It helps the model understand how visual information changes over time.
 
-**1. Spatial Feature Extraction — CNN**
+### 4. Dropout
 
-- `TimeDistributed` applies the same CNN operations independently to each video frame.
-- The first convolutional layer extracts low-level visual features.
-- The second convolutional layer learns more complex spatial patterns.
-- Max pooling reduces spatial dimensions and computational complexity.
-- Flatten converts each frame's feature maps into a feature vector.
+A dropout layer with a rate of 0.5 is used to reduce overfitting during training.
 
-**2. Temporal Feature Learning — LSTM**
+### 5. Dense + Softmax
 
-- The LSTM receives the sequence of frame-level feature vectors.
-- It learns temporal dependencies and relationships between consecutive frames.
-- This allows the model to distinguish activities based on both visual appearance and movement patterns.
+The final dense layer contains 18 neurons with a Softmax activation function to predict the probability of each activity class.
 
-**3. Classification — Dense + Softmax**
+### Architecture Summary
 
-- Dropout (0.5) helps reduce overfitting during training.
-- The final Dense layer contains 18 neurons, corresponding to the 18 activity classes.
-- Softmax generates class probabilities.
-- The class with the highest predicted probability is selected as the recognized activity.
+| Layer | Configuration | Purpose |
+|---|---|---|
+| Input | 20 × 64 × 64 × 3 | Video frame sequence |
+| TimeDistributed Conv2D | 32 filters, 3 × 3, ReLU | Spatial feature extraction |
+| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
+| TimeDistributed Conv2D | 64 filters, 3 × 3, ReLU | Deeper feature extraction |
+| TimeDistributed MaxPooling2D | 2 × 2 | Spatial downsampling |
+| TimeDistributed Flatten | Flatten | Convert features into vectors |
+| LSTM | 64 units | Temporal sequence learning |
+| Dropout | 0.5 | Regularization |
+| Dense | 18 neurons, Softmax | Activity classification |
 
----
+## 🔄 Data Preprocessing
 
-## 🔄 End-to-End Project Workflow
+The following preprocessing operations are performed:
 
-The project follows a complete video-processing and deep learning pipeline.
+1. Load videos from the selected UCF50 activity folders.
+2. Extract a sequence of 20 frames from each video.
+3. Resize each frame to 64 × 64 pixels.
+4. Normalize pixel values by dividing by 255.
+5. Pad shorter extracted sequences by repeating the last available frame.
+6. Convert activity labels into one-hot encoded vectors.
+7. Split the dataset into training and testing subsets.
 
-```mermaid
-flowchart TD
-    A["UCF50 Dataset"] --> B["Select 18 Activity Classes"]
-    B --> C["Explore Video Distribution"]
-    C --> D["Read Videos Using OpenCV"]
-    D --> E["Extract 20 Frames per Video"]
-    E --> F["Resize Frames to 64 × 64"]
-    F --> G["Normalize Pixel Values"]
-    G --> H["Construct Video Sequences"]
-    H --> I["Encode Activity Labels"]
-    I --> J["Train-Test Split<br/>80:20"]
-    J --> K["Build CNN + LSTM Model"]
-    K --> L["Compile Model<br/>Adam + Categorical Crossentropy"]
-    L --> M["Train for 10 Epochs"]
-    M --> N["Evaluate Model"]
-    N --> O["Visualize Accuracy and Loss"]
-    O --> P["Predict Activities on Sample Videos"]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style K fill:#fef3c7,stroke:#d97706,color:#78350f
-    style N fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style P fill:#dcfce7,stroke:#16a34a,color:#14532d
-```
-
----
-
-## 📂 Dataset Description
-
-**Dataset:** UCF50 — Human Action Recognition Dataset
-
-The UCF50 dataset contains videos representing different human activities. For this project, 18 activity classes were selected.
-
-### Selected Activity Classes
-
-| No. | Activity | Videos |
-|---:|---|---:|
-| 1 | Basketball | 137 |
-| 2 | Diving | 153 |
-| 3 | HorseRace | 127 |
-| 4 | JumpRope | 148 |
-| 5 | VolleyballSpiking | 116 |
-| 6 | WalkingWithDog | 123 |
-| 7 | BenchPress | 160 |
-| 8 | Biking | 145 |
-| 9 | GolfSwing | 142 |
-| 10 | HighJump | 123 |
-| 11 | Kayaking | 157 |
-| 12 | PullUps | 120 |
-| 13 | PushUps | 106 |
-| 14 | RopeClimbing | 130 |
-| 15 | SkateBoarding | 120 |
-| 16 | SoccerJuggling | 156 |
-| 17 | Swing | 137 |
-| 18 | TrampolineJumping | 119 |
-| | **Total** | **2,419** |
-
-### Dataset Distribution
-
-```mermaid
-xychart-beta
-    title "Video Distribution Across 18 Activity Classes"
-    x-axis ["Basketball", "Diving", "HorseRace", "JumpRope", "Volleyball", "WalkingDog", "BenchPress", "Biking", "GolfSwing", "HighJump", "Kayaking", "PullUps", "PushUps", "RopeClimb", "SkateBoard", "SoccerJuggle", "Swing", "Trampoline"]
-    y-axis "Number of Videos" 0 --> 180
-    bar [137, 153, 127, 148, 116, 123, 160, 145, 142, 123, 157, 120, 106, 130, 120, 156, 137, 119]
-```
-
-Dataset source: [UCF50 Human Action Recognition Dataset](https://www.crcv.ucf.edu/data/UCF50.php)
-
----
-
-## ⚙️ Data Preprocessing
-
-Video preprocessing is an important step because videos contain varying numbers of frames and resolutions.
-
-The following preprocessing operations were implemented:
-
-1. **Video loading:** OpenCV was used to read video files.
-2. **Frame extraction:** 20 frames were extracted from each video.
-3. **Resizing:** Each frame was resized to 64 × 64 pixels.
-4. **Normalization:** Pixel values were scaled to the range [0, 1].
-5. **Sequence construction:** Frames were combined into fixed-length video sequences.
-6. **Label encoding:** Activity labels were converted into one-hot encoded vectors.
-7. **Dataset splitting:** Data was divided into 80% training and 20% validation/test-as-validation samples.
-
-### Input Tensor
+**Input Tensor Shape:**
 
 ```text
-X Shape: (2419, 20, 64, 64, 3)
-Y Shape: (2419, 18)
+(Number of Videos, 20, 64, 64, 3)
 ```
 
-| Dataset | Samples |
-|---|---:|
-| Training | 1,935 |
-| Validation / Test Split | 484 |
-| Total | 2,419 |
+**Output Tensor Shape:**
 
----
+```text
+(Number of Videos, 18)
+```
 
-## 📊 Model Training and Performance
+## 🚀 Model Training
 
-The CNN + LSTM model was trained for 10 epochs using the Adam optimizer with a learning rate of 0.0005.
+The model is trained using the following configuration:
 
-### Training Configuration
-
-| Hyperparameter | Value |
+| Parameter | Value |
 |---|---|
+| Model | CNN + LSTM |
+| Input Frames | 20 |
+| Frame Resolution | 64 × 64 |
+| Color Channels | 3 |
+| Number of Classes | 18 |
+| Batch Size | 4 |
+| Epochs | 10 |
 | Optimizer | Adam |
 | Learning Rate | 0.0005 |
 | Loss Function | Categorical Crossentropy |
-| Batch Size | 4 |
-| Epochs | 10 |
-| Dropout | 0.5 |
-| Output Classes | 18 |
+| Evaluation Metric | Accuracy |
+| Dropout Rate | 0.5 |
 
-### Training Results
+The model uses categorical crossentropy for multi-class classification and Adam for optimization.
 
-| Epoch | Training Accuracy | Validation Accuracy |
-|---:|---:|---:|
-| 1 | 24.70% | 45.66% |
-| 2 | 45.94% | 60.74% |
-| 3 | 60.52% | 69.21% |
-| 4 | 72.45% | 72.73% |
-| 5 | 78.91% | 74.38% |
-| 6 | 85.01% | 73.14% |
-| 7 | 90.75% | 79.96% |
-| 8 | 90.96% | 80.37% |
-| 9 | 94.37% | 79.96% |
-| 10 | **95.30%** | **82.44%** |
+## 📊 Model Performance Visualization
 
-### Final Performance
+The project visualizes training and validation performance using Matplotlib.
 
-| Metric | Result |
-|---|---:|
-| Training Accuracy | **95.30%** |
-| Validation Accuracy | **82.44%** |
-| Final Training Loss | 0.2122 |
-| Final Validation Loss | 0.6441 |
+**Training vs Validation Accuracy**
 
-> **Evaluation note:** The 484-sample holdout split was supplied as `validation_data` during training. Therefore, 82.44% is the final validation accuracy, not an independently evaluated untouched test-set result.
+The accuracy plot helps monitor the model's learning progress across epochs.
 
-### Training and Validation Accuracy
+**Training vs Validation Loss**
 
-```mermaid
-xychart-beta
-    title "Training vs Validation Accuracy"
-    x-axis "Epoch" [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    y-axis "Accuracy (%)" 0 --> 100
-    line [24.70, 45.94, 60.52, 72.45, 78.91, 85.01, 90.75, 90.96, 94.37, 95.30]
-    line [45.66, 60.74, 69.21, 72.73, 74.38, 73.14, 79.96, 80.37, 79.96, 82.44]
-```
+The loss plot helps understand how the model's prediction error changes during training.
 
-*Line 1: Training accuracy | Line 2: Validation accuracy.*
+These visualizations are used to observe learning behavior and potential overfitting.
 
-### Training and Validation Loss
+## 🔍 Prediction and Results
 
-```mermaid
-xychart-beta
-    title "Training vs Validation Loss"
-    x-axis "Epoch" [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    y-axis "Loss" 0 --> 3
-    line [2.5248, 1.7681, 1.3235, 0.9728, 0.7539, 0.5525, 0.3856, 0.3367, 0.2469, 0.2122]
-    line [2.0304, 1.4272, 1.1696, 0.9750, 0.9468, 0.9010, 0.7090, 0.7037, 0.6762, 0.6441]
-```
+After training, the model predicts activity labels for five randomly selected samples from the test subset.
 
-*Line 1: Training loss | Line 2: Validation loss.*
+For each selected video, the project displays:
 
----
+- The actual activity label.
+- The predicted activity label.
+- A representative middle frame from the video.
 
-## 🛠️ Core Implementation Techniques
+This provides a visual comparison between actual and predicted human activities.
 
-| Area | Techniques Used |
-|---|---|
-| Video Processing | Frame extraction using OpenCV |
-| Image Preprocessing | Resizing (64 × 64), pixel normalization |
-| Spatial Learning | CNN, Conv2D, MaxPooling2D |
-| Temporal Learning | LSTM, sequential feature learning |
-| Feature Transformation | TimeDistributed, Flatten |
-| Regularization | Dropout (0.5) |
-| Classification | Dense layer, Softmax |
-| Label Processing | One-Hot Encoding |
-| Optimization | Adam optimizer |
-| Model Evaluation | Accuracy, loss, training/validation curves |
+> Note: The model achieved **82.44% validation accuracy** after 10 epochs. Precision, recall, F1-score, and confusion matrix are not currently calculated in the notebook.
 
----
+## 🛠️ Tools & Technologies
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" />
+  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow" />
+  <img src="https://img.shields.io/badge/Keras-Neural%20Networks-red?logo=keras" />
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv" />
+  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-blue?logo=numpy" />
+  <img src="https://img.shields.io/badge/Matplotlib-Visualization-yellow?logo=plotly" />
+  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/Kaggle-Development%20Environment-20BEFF?logo=kaggle" />
+</p>
 
 ## 📁 Project Structure
 
 ```text
 Automated-Human-Behavior-Recognition/
 │
-├── Automated_Human_Behavior_Recognition.ipynb
+├── realistic-action-recognation.ipynb
 │
-├── README.md
-│
-└── results/
-    ├── training_accuracy.png
-    ├── training_loss.png
-    └── sample_predictions.png
+└── README.md
 ```
 
-*The `results/` directory is a suggested organization for exported visualizations; include it only after adding those files to your repository.*
-
----
-
-## 🚀 How to Run the Project
+## 💻 Installation and Execution
 
 ### 1. Clone the Repository
 
@@ -363,76 +264,67 @@ Automated-Human-Behavior-Recognition/
 git clone https://github.com/YOUR_USERNAME/Automated-Human-Behavior-Recognition.git
 ```
 
-### 2. Install Dependencies
+### 2. Navigate to the Project Directory
 
 ```bash
-pip install tensorflow opencv-python numpy pandas matplotlib scikit-learn
+cd Automated-Human-Behavior-Recognition
 ```
 
-### 3. Download the Dataset
+### 3. Install Required Libraries
 
-Download the UCF50 dataset from the [official dataset page](https://www.crcv.ucf.edu/data/UCF50.php).
+```bash
+pip install tensorflow opencv-python numpy matplotlib scikit-learn
+```
 
-Configure the dataset path in the notebook according to your environment.
+### 4. Open the Notebook
 
-### 4. Run the Notebook
+Open `realistic-action-recognation.ipynb` using Jupyter Notebook or Google Colab.
 
-Open `Automated_Human_Behavior_Recognition.ipynb` in Kaggle or Jupyter Notebook.
+### 5. Configure the Dataset
+
+Download or access the UCF50 dataset and update the `dataset_path` variable in the notebook to point to your dataset directory.
+
+### 6. Run the Notebook
 
 Execute the notebook cells sequentially to:
 
 - Load and explore the dataset.
-- Extract and preprocess video frames.
-- Prepare training and validation data.
-- Build the CNN + LSTM architecture.
-- Train and evaluate the model.
+- Extract video frames.
+- Prepare training data.
+- Build the CNN + LSTM model.
+- Train the model.
 - Visualize training performance.
-- Generate sample activity predictions.
+- Generate activity predictions.
 
----
+## ⚠️ Current Limitations
 
-## 🔮 Future Enhancements
+- The model currently supports 18 selected activity classes rather than all 50 UCF50 classes.
+- The number of extracted frames is fixed at 20.
+- The frame resolution is limited to 64 × 64 pixels.
+- The notebook does not currently include a separate final evaluation dataset.
+- The current implementation does not include a deployed web application or real-time video prediction interface.
 
-The current implementation establishes a working CNN + LSTM video classification pipeline. The following improvements can extend the project:
+## 🔮 Future Improvements
 
-- [ ] Generate a confusion matrix to analyze class-wise performance.
-- [ ] Evaluate precision, recall, F1-score, and top-5 accuracy.
-- [ ] Introduce stratified splitting and independent test-set evaluation.
-- [ ] Compare CNN-only, CNN + LSTM, and BiLSTM architectures.
-- [ ] Experiment with pretrained CNN backbones such as MobileNetV2 and ResNet50.
-- [ ] Apply data augmentation and hyperparameter optimization.
-- [ ] Save and export the trained model for independent inference.
-- [ ] Build a Streamlit application for video upload and activity prediction.
-- [ ] Optimize inference speed for real-time activity recognition.
-
----
-
-## 💡 Key Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Understanding the difference between spatial and temporal feature learning.
-- Applying CNNs to extract visual information from video frames.
-- Using LSTM networks to model sequential dependencies.
-- Implementing `TimeDistributed` layers for video-based deep learning.
-- Building an end-to-end video preprocessing pipeline using OpenCV.
-- Training, validating, and analyzing a multi-class deep learning model.
-- Interpreting training and validation accuracy and loss curves.
-
----
+- Extend classification to all 50 UCF50 activity classes.
+- Experiment with data augmentation techniques.
+- Improve temporal feature extraction and sequence modeling.
+- Explore 3D CNN architectures for spatiotemporal feature learning.
+- Add a confusion matrix and precision, recall, and F1-score evaluation.
+- Develop an interface for predicting activities from user-uploaded videos.
+- Explore real-time human activity recognition.
 
 ## 👨‍💻 Author
 
 **Sushil Kumar**
 
-M.Tech — Operations Research & Data Analytics  
-Indian Institute of Technology, Kharagpur
+M.Tech – Operations Research & Data Analytics  
+Indian Institute of Technology (IIT) Kharagpur
 
-- **GitHub:** [su1sh2il](https://github.com/su1sh2il)
-- **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/sushil-kumar-66765b421/)
+**Areas of Interest:** Artificial Intelligence | Machine Learning | Deep Learning | Data Science
 
 ---
 
 <p align="center">
-  <strong>Exploring the intersection of Deep Learning, Computer Vision, and Intelligent Systems.</strong>
+  ⭐ If you find this project interesting, consider giving the repository a star!
 </p>
